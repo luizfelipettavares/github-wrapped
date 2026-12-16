@@ -5,6 +5,9 @@ import { useParams, useRouter } from 'next/navigation';
 import { useEffect, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { SEGUNDOS_POR_TELA, TELAS } from '@/lib/telas';
 
+// Visualizações já registradas nesta aba (evita contar duas vezes a mesma abertura).
+const registrados = new Set<string>();
+
 export function Player({ children }: { children: ReactNode }) {
   const { usuario, tela } = useParams<{ usuario: string; tela: string }>();
   const router = useRouter();
@@ -12,6 +15,13 @@ export function Player({ children }: { children: ReactNode }) {
   const indice = TELAS.findIndex((t) => t.slug === tela);
   const anterior = indice > 0 ? `/${usuario}/${TELAS[indice - 1].slug}` : `/${usuario}`;
   const proxima = indice >= 0 && indice < TELAS.length - 1 ? `/${usuario}/${TELAS[indice + 1].slug}` : null;
+
+  // Registra uma visualização quando o Wrapped é aberto (API Route POST .../view).
+  useEffect(() => {
+    if (registrados.has(usuario)) return;
+    registrados.add(usuario);
+    fetch(`/api/wrapped/${usuario}/view`, { method: 'POST' }).catch(() => {});
+  }, [usuario]);
 
   // Setas do teclado: ← volta, → avança.
   useEffect(() => {

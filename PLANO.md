@@ -120,6 +120,7 @@ Versão instalada: Next.js 16.5.1, React 19.3, com `cacheComponents: true` vindo
 
 **Pronto quando:** `curl` devolve o JSON e o contador de visualizações sobe.
 
+**Aprendizado:** o Route Handler usa as APIs `Request`/`Response` da Web. `updateTag` não funciona ali (só em Server Actions).
 
 ## Etapa 11 — Entrega
 
