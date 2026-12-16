@@ -73,6 +73,7 @@ Versão instalada: Next.js 16.5.1, React 19.3, com `cacheComponents: true` vindo
 
 **Pronto quando:** gerar redireciona para a capa; reagir atualiza a contagem no resumo na hora.
 
+**Aprendizado:** a Server Action é uma função do servidor chamada por um formulário. `useActionState` entrega o retorno dela e o `isPending`, e `updateTag` faz a próxima leitura buscar o dado novo. No teste do build de produção, o erro de limite lançado dentro de uma função com `'use cache'` chegou à action como um `Error` comum, sem a mensagem original; por isso o formulário mostra uma mensagem única para falha ou limite da API.
 
 ## Etapa 6 — Cache (recurso 8)
 
