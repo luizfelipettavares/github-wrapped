@@ -41,6 +41,7 @@ Versão instalada: Next.js 16.5.1, React 19.3, com `cacheComponents: true` vindo
 
 **Pronto quando:** todas as URLs abrem; clicar em “Compartilhar” abre o modal e recarregar a página abre a versão completa.
 
+**Aprendizado:** o route group organiza pastas sem mudar a URL. A intercepting route mostra outra rota “por cima” da atual na navegação pelo app, mas a mesma URL aberta direto cai na página normal.
 
 ## Etapa 3 — Layouts (recurso 2)
 
