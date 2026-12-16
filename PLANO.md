@@ -30,6 +30,7 @@ Versão instalada: Next.js 16.5.1, React 19.3, com `cacheComponents: true` vindo
 
 **Pronto quando:** as funções compilam e nenhuma é importada por Client Component.
 
+**Aprendizado:** com `import 'server-only'`, o build falha se um arquivo de `lib/` com segredo for importado por um Client Component. O token e a chave do banco ficam presos ao servidor por construção, não só por disciplina.
 
 ## Etapa 2 — Roteamento (recurso 1)
 
