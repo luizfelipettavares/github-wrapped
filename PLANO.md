@@ -93,6 +93,7 @@ Versão instalada: Next.js 16.5.1, React 19.3, com `cacheComponents: true` vindo
 
 **Pronto quando:** as telas avançam sozinhas, pelas setas e pelo clique.
 
+**Aprendizado:** `<Link>` faz pré-carregamento e navegação sem recarregar a página; o `useRouter` serve para navegar por código.
 
 ## Etapa 8 — Loading e Streaming (recurso 4)
 

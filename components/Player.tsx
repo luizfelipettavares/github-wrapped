@@ -1,16 +1,42 @@
 'use client';
 
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
-import type { CSSProperties, ReactNode } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import { useEffect, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { SEGUNDOS_POR_TELA, TELAS } from '@/lib/telas';
 
 export function Player({ children }: { children: ReactNode }) {
   const { usuario, tela } = useParams<{ usuario: string; tela: string }>();
+  const router = useRouter();
 
   const indice = TELAS.findIndex((t) => t.slug === tela);
   const anterior = indice > 0 ? `/${usuario}/${TELAS[indice - 1].slug}` : `/${usuario}`;
   const proxima = indice >= 0 && indice < TELAS.length - 1 ? `/${usuario}/${TELAS[indice + 1].slug}` : null;
+
+  // Setas do teclado: ← volta, → avança.
+  useEffect(() => {
+    function aoTeclar(evento: KeyboardEvent) {
+      if (evento.key === 'ArrowRight' && proxima) router.push(proxima);
+      if (evento.key === 'ArrowLeft') router.push(anterior);
+    }
+    window.addEventListener('keydown', aoTeclar);
+    return () => window.removeEventListener('keydown', aoTeclar);
+  }, [router, anterior, proxima]);
+
+  // Clique na área do story: terço esquerdo volta, o resto avança.
+  // Cliques em links, botões e formulários dentro da tela não navegam.
+  function aoClicar(evento: MouseEvent<HTMLDivElement>) {
+    if ((evento.target as HTMLElement).closest('a, button, input, form')) return;
+    const area = evento.currentTarget.getBoundingClientRect();
+    const voltar = evento.clientX - area.left < area.width / 3;
+    if (voltar) router.push(anterior);
+    else if (proxima) router.push(proxima);
+  }
+
+  // Avanço automático: quando a animação da barra atual termina, vai para a próxima tela.
+  function aoTerminarBarra() {
+    if (proxima) router.push(proxima);
+  }
 
   return (
     <main className="flex flex-1 items-center justify-center p-4">
@@ -24,13 +50,14 @@ export function Player({ children }: { children: ReactNode }) {
                   key={tela}
                   className="barra-ativa h-full w-full bg-white"
                   style={{ '--duracao': `${SEGUNDOS_POR_TELA}s` } as CSSProperties}
+                  onAnimationEnd={aoTerminarBarra}
                 />
               )}
             </div>
           ))}
         </div>
 
-        <div className="flex flex-1 flex-col">
+        <div className="flex flex-1 cursor-pointer flex-col" onClick={aoClicar}>
           {children}
         </div>
 
