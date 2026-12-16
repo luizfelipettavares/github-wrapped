@@ -102,6 +102,7 @@ Versão instalada: Next.js 16.5.1, React 19.3, com `cacheComponents: true` vindo
 
 **Pronto quando:** cada lista aparece quando fica pronta, sem uma esperar a outra.
 
+**Aprendizado:** `loading.tsx` é um `<Suspense>` automático em volta da página; os `<Suspense>` manuais deixam partes da mesma página chegarem em momentos diferentes.
 
 ## Etapa 9 — Tratamento de erros (recurso 5)
 
