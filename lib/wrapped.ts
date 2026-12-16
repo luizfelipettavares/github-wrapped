@@ -1,4 +1,5 @@
 import 'server-only';
+import { cacheLife, cacheTag } from 'next/cache';
 import { supabaseServidor } from './supabase';
 import type { ContagemReacoes, ItemRanking, Metricas, Wrapped } from './tipos';
 
@@ -35,10 +36,14 @@ export async function contarReacoes(wrappedId: string): Promise<ContagemReacoes>
   return contagem;
 }
 
-// Wrapped + contagem de reações, para as páginas.
+// Wrapped + contagem de reações, para as páginas. Fica em cache até o updateTag('wrapped-' + usuario).
 export async function buscarWrapped(
   usuario: string,
 ): Promise<{ wrapped: Wrapped; reacoes: ContagemReacoes } | null> {
+  'use cache';
+  cacheLife('hours');
+  cacheTag(`wrapped-${usuario}`);
+
   const wrapped = await lerWrapped(usuario);
   if (!wrapped) return null;
   const reacoes = await contarReacoes(wrapped.id);
@@ -59,6 +64,10 @@ function paraItemRanking(
 }
 
 export async function rankingMaisVistos(): Promise<ItemRanking[]> {
+  'use cache';
+  cacheLife('minutes');
+  cacheTag('ranking');
+
   const { data, error } = await supabaseServidor()
     .from('wrapped')
     .select('username, year, data, views')
@@ -70,6 +79,10 @@ export async function rankingMaisVistos(): Promise<ItemRanking[]> {
 }
 
 export async function rankingMaisReagidos(): Promise<ItemRanking[]> {
+  'use cache';
+  cacheLife('minutes');
+  cacheTag('ranking');
+
   const { data, error } = await supabaseServidor()
     .from('wrapped_reacoes')
     .select('username, year, data, total_reacoes')

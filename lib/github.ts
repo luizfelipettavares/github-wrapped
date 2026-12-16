@@ -1,4 +1,5 @@
 import 'server-only';
+import { cacheLife, cacheTag } from 'next/cache';
 
 // Chamadas à API REST do GitHub. Só rodam no servidor: o token nunca vai para o navegador.
 
@@ -98,16 +99,25 @@ export async function buscarEventosSemCache(usuario: string) {
   return eventos;
 }
 
-// ---- Funções usadas pelas páginas (o cache entra na etapa de Cache) ----
+// ---- Versões com cache ('use cache' + cacheLife + cacheTag) ----
 
 export async function buscarPerfil(usuario: string) {
+  'use cache';
+  cacheLife('hours');
+  cacheTag(`github-${usuario}`);
   return buscarPerfilSemCache(usuario);
 }
 
 export async function buscarRepos(usuario: string) {
+  'use cache';
+  cacheLife('hours');
+  cacheTag(`github-${usuario}`);
   return buscarReposSemCache(usuario);
 }
 
 export async function buscarEventos(usuario: string) {
+  'use cache';
+  cacheLife('hours');
+  cacheTag(`github-${usuario}`);
   return buscarEventosSemCache(usuario);
 }

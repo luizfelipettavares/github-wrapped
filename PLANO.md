@@ -83,6 +83,7 @@ Versão instalada: Next.js 16.5.1, React 19.3, com `cacheComponents: true` vindo
 
 **Pronto quando:** recarregar uma tela não faz nova consulta ao banco; reagir e atualizar mostram o dado novo.
 
+**Aprendizado:** com Cache Components nada é cacheado por padrão; quem decide é o `'use cache'`. O `cacheLife` diz por quanto tempo, e o `cacheTag` dá um nome para invalidar depois.
 
 ## Etapa 7 — Navegação (recurso 3)
 
