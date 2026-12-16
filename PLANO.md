@@ -52,6 +52,7 @@ Versão instalada: Next.js 16.5.1, React 19.3, com `cacheComponents: true` vindo
 
 **Pronto quando:** ao passar de uma tela para outra, a barra continua do mesmo componente (sem piscar nem reiniciar as outras partes).
 
+**Aprendizado:** o layout persiste entre as páginas filhas, mas o lugar dele na árvore importa: se estiver no segmento que muda, ele é recriado.
 
 ## Etapa 4 — Server Components (recurso 6)
 
