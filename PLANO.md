@@ -61,6 +61,7 @@ Versão instalada: Next.js 16.5.1, React 19.3, com `cacheComponents: true` vindo
 
 **Pronto quando:** `grep -r "use client"` mostra só esses arquivos.
 
+**Aprendizado:** por padrão tudo é Server Component; o `'use client'` marca uma fronteira, e o que fica abaixo dela vai para o navegador.
 
 ## Etapa 5 — Server Actions (recurso 9)
 
