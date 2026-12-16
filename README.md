@@ -4,7 +4,7 @@ Retrospectiva da atividade pública de um usuário do GitHub, em telas no estilo
 
 Atividade prática de Programação para Internet II (IFPI, ADS, 2026.2, Prof. Rogério Silva). O enunciado está em [`docs/atividade-github-wrapped.md`](docs/atividade-github-wrapped.md) e o plano de desenvolvimento em [`PLANO.md`](PLANO.md).
 
-- **App publicado:** _cole aqui a URL da Vercel_
+- **App publicado:** https://github-wrapped-xi-seven.vercel.app
 
 ## Stack
 
