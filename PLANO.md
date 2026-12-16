@@ -111,6 +111,7 @@ Versão instalada: Next.js 16.5.1, React 19.3, com `cacheComponents: true` vindo
 
 **Pronto quando:** `/usuario-que-nao-existe-xyz` mostra a página própria de não encontrado; um erro de API mostra o botão de tentar de novo.
 
+**Aprendizado:** em produção, a mensagem de erro de um Server Component não chega ao navegador (só um `digest`). Por isso a tela de erro explica as causas possíveis em vez de mostrar `error.message`.
 
 ## Etapa 10 — API Routes (recurso 10)
 
